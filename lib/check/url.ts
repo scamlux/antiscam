@@ -7,6 +7,7 @@ import {
   OFFICIAL_DOMAINS,
   SHORTENERS,
   STRONG_BRAND_TOKENS,
+  TELEGRAM_LINK_DOMAINS,
   WEAK_BRAND_TOKENS,
 } from "./lists";
 import { levenshtein, stripDiacritics, unleet } from "./normalize";
@@ -66,6 +67,7 @@ export function analyzeUrl(raw: string): UrlAnalysis {
     ...(isIp ? [signal("ip_host", "high")] : []),
     ...(url.pathname.toLowerCase().endsWith(".apk") ? [signal("apk_link", "high")] : []),
     ...(SHORTENERS.has(domain) ? [signal("shortener", "medium")] : []),
+    ...(TELEGRAM_LINK_DOMAINS.has(domain) ? [signal("telegram_link", "medium")] : []),
     ...punycodeSignals(hostname, signal),
     ...brandSignals(hostTokens, signal),
     ...(parsed.publicSuffix && CHEAP_TLDS.has(parsed.publicSuffix)

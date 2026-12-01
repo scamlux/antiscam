@@ -13,6 +13,7 @@ export type SignalCode =
   | "userinfo_trick"
   | "apk_link"
   | "shortener"
+  | "telegram_link"
   | "cheap_tld"
   | "bait_words"
   | "no_https"

@@ -125,6 +125,50 @@ describe("text messages", () => {
   });
 });
 
+describe("telegram account takeover", () => {
+  test("telegram.org itself is official", async () => {
+    expect(await levelOf("https://telegram.org/faq")).toBe("green");
+  });
+
+  test("fake Telegram Premium page is red", async () => {
+    expect(await levelOf("https://telegram-premium-gift.top/login")).toBe("red");
+  });
+
+  test("brand 'telegram' with login on another domain is red", async () => {
+    expect(await levelOf("https://web-telegram.login-verify.com")).toBe("red");
+  });
+
+  test("unknown t.me channel or bot is yellow — anyone can create one", async () => {
+    expect(await levelOf("https://t.me/uzbek_bonus_bot")).toBe("yellow");
+  });
+
+  test("'free Premium' message asks for caution", async () => {
+    expect(await levelOf("Tabriklaymiz! Sizga Telegram Premium bepul sovgʻa qilindi, olish uchun kiring")).not.toBe(
+      "green",
+    );
+  });
+});
+
+describe("marketplace and transfer scams", () => {
+  test("OLX delivery clone is red", async () => {
+    expect(await levelOf("https://olx-dostavka.site/order/8812")).toBe("red");
+  });
+
+  test("OLX 'buyer paid, receive money via link' text is red", async () => {
+    expect(
+      await levelOf("Salom, OLX orqali toʻlov qildim, yetkazib berish uchun pulni olish havolasi: olx-uz.delivery-pay.top"),
+    ).toBe("red");
+  });
+
+  test("request to transfer money to a card (ru) is not green", async () => {
+    expect(await levelOf("Срочно переведите на эту карту 500 000 сум, потом всё объясню")).not.toBe("green");
+  });
+
+  test("request to transfer money to a card (uz) is not green", async () => {
+    expect(await levelOf("Iltimos, shu kartaga pul oʻtkazib yuboring, keyin qaytaraman")).not.toBe("green");
+  });
+});
+
 describe("helpers", () => {
   test("normalizeUz unifies apostrophes and case", () => {
     expect(normalizeUz("O‘zbekiston Gʻalaba o`rnating O’RNATING")).toBe(

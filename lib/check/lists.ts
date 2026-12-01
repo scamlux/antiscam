@@ -30,7 +30,11 @@ export const OFFICIAL_DOMAINS: Readonly<Record<string, string>> = {
   "davrbank.uz": "Davr Bank",
   "abbdavr-bank.uz": "Davr Bank",
   "olx.uz": "OLX",
+  "telegram.org": "Telegram",
 };
+
+// Telegram's own link domains — but anyone can create the channel or bot behind them.
+export const TELEGRAM_LINK_DOMAINS: ReadonlySet<string> = new Set(["t.me", "telegram.me"]);
 
 // Words that only make sense in a domain if it belongs to that brand.
 // Seen inside someone else's domain → almost certainly a clone.
@@ -42,11 +46,12 @@ export const STRONG_BRAND_TOKENS: ReadonlySet<string> = new Set([
 ]);
 
 // Ordinary words that are also brand names. Red only next to a payment/UZ context word.
-export const WEAK_BRAND_TOKENS: ReadonlySet<string> = new Set(["click", "uzum", "humo", "olx", "gov"]);
+export const WEAK_BRAND_TOKENS: ReadonlySet<string> = new Set(["click", "uzum", "humo", "olx", "gov", "telegram"]);
 
 export const BRAND_CONTEXT_TOKENS: ReadonlySet<string> = new Set([
   "uz", "pay", "payment", "tolov", "oplata", "card", "karta", "login", "bank", "delivery",
-  "dostavka", "yetkazish", "nasiya", "verify", "secure", "kabinet", "cabinet",
+  "dostavka", "yetkazish", "nasiya", "verify", "secure", "kabinet", "cabinet", "premium", "gift",
+  "auth", "free", "bepul", "sovga",
 ]);
 
 export const SHORTENERS: ReadonlySet<string> = new Set([
@@ -64,4 +69,5 @@ export const BAIT_WORDS: ReadonlySet<string> = new Set([
   "login", "signin", "verify", "verification", "secure", "account", "update", "confirm", "kompensatsiya",
   "kompensaciya", "compensation", "bonus", "yutuq", "sovga", "prize", "gift", "tolov", "oplata",
   "payment", "karta", "card", "olish", "cashback", "nasiya", "kredit", "pul", "dostavka", "delivery",
+  "premium", "bepul", "free", "konkurs", "ovoz", "vote",
 ]);

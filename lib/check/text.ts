@@ -47,7 +47,12 @@ const TEXT_RULES: readonly TextRule[] = [
     severity: "medium",
     pattern: /(ilova|dastur)ni (o'rnat|yukla)|установите приложени|скачайте приложени|(илова|дастур)ни (ўрнат|юкла)/,
   },
-  { code: "prepayment", severity: "medium", pattern: /oldindan to'lov|олдиндан тўлов|предоплат|задаток|avans (to'la|yubor)/ },
+  {
+    code: "prepayment",
+    severity: "medium",
+    pattern:
+      /oldindan to'lov|олдиндан тўлов|предоплат|задаток|avans (to'la|yubor)|(shu|ushbu|bu) kartaga|kartaga pul|pul o'tkaz|переведите (на|деньги)|скиньте на карт|на эту карту|шу картага|картага пул/,
+  },
   {
     code: "investment",
     severity: "medium",
@@ -59,7 +64,12 @@ const TEXT_RULES: readonly TextRule[] = [
     severity: "medium",
     pattern: /uydan (turib )?ishla|уйдан (туриб )?ишла|работа на дому|лайк\S* за деньг|oson daromad|осон даромад|л[её]гк\S* заработ/,
   },
-  { code: "voting", severity: "medium", pattern: /ovoz bering|овоз беринг|проголосуй|голосуйте за|konkursda ovoz/ },
+  {
+    code: "voting",
+    severity: "medium",
+    pattern:
+      /ovoz bering|овоз беринг|проголосуй|голосуйте за|konkursda ovoz|telegram premium (bepul|tekin|sovg'a)|(bepul|tekin) telegram premium|бесплатн\S* telegram premium|telegram premium бесплатн/,
+  },
   {
     code: "urgency",
     severity: "low",
